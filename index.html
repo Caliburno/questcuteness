@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="content">
+<meta name="apple-mobile-web-app-title" content="Mi Jardín">
+<meta name="theme-color" content="#f48fb1">
+<title>Mi Jardín de Hábitos · Pilar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose-50:#fff0f3;--rose-100:#ffd6e0;--rose-200:#ffadc2;--rose-300:#ff85a1;
+  --rose-400:#e8638a;--rose-500:#c44b72;--rose-600:#9e3257;
+  --blush:#fdf4f6;--cream:#fffaf8;
+  --mauve:#7a4f5e;--mauve-light:#b07a8a;
+  --mint-dark:#4a9e7a;
+  --text:#3a2530;--text2:#7a5a66;--text3:#b09098;
+}
+html,body{height:100%;background:#f8e8ef}
+body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:0}
+
+.app{width:100%;max-width:440px;min-height:100vh;background:#fffaf8;display:flex;flex-direction:column}
+
+.header{background:var(--rose-50);padding:env(safe-area-inset-top,16px) 16px 14px;text-align:center;border-bottom:1px solid var(--rose-100)}
+.header-flowers{font-size:18px;letter-spacing:6px;margin-bottom:4px}
+.header-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--rose-500)}
+.header-sub{font-size:12px;color:var(--mauve-light);margin-top:2px;font-weight:300}
+
+.stats-row{display:flex;background:var(--blush);border-bottom:1px solid var(--rose-100);padding:10px 12px;gap:8px}
+.stat-card{flex:1;background:var(--cream);border:0.5px solid var(--rose-100);border-radius:10px;padding:8px;text-align:center}
+.stat-num{font-family:'DM Serif Display',serif;font-size:22px;color:var(--rose-500)}
+.stat-lbl{font-size:10px;color:var(--text3);margin-top:1px}
+
+.mood-strip{background:var(--rose-50);border-bottom:1px solid var(--rose-100);padding:8px 16px;text-align:center;font-size:13px;color:var(--mauve);font-style:italic;font-family:'DM Serif Display',serif}
+
+.tabs{display:flex;border-bottom:1px solid var(--rose-100);background:var(--cream)}
+.tab{flex:1;padding:11px 4px;text-align:center;font-size:12px;font-weight:500;color:var(--text3);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;transition:all .2s}
+.tab.active{color:var(--rose-500);border-bottom:2px solid var(--rose-300)}
+
+.scroll-area{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.section{padding:12px}
+.section-title{font-size:10px;letter-spacing:1.8px;color:var(--text3);text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:0.5px solid var(--rose-100);font-weight:500}
+
+.task-card{background:var(--cream);border:0.5px solid var(--rose-100);border-radius:12px;margin-bottom:8px;overflow:hidden;transition:border-color .2s}
+.task-card.done-today{background:var(--rose-50);border-color:var(--rose-200)}
+.task-row{display:flex;align-items:center;gap:10px;padding:11px 12px}
+.task-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.task-info{flex:1;min-width:0}
+.task-name{font-size:14px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task-freq{font-size:11px;color:var(--text3);margin-top:2px}
+.task-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+.check-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--rose-200);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--rose-300);transition:all .2s;-webkit-tap-highlight-color:transparent}
+.check-btn:active{transform:scale(0.92)}
+.check-btn.done{background:var(--rose-300);border-color:var(--rose-300);color:#fff}
+
+.prog-wrap{padding:0 12px 10px}
+.prog-track{height:4px;background:var(--rose-100);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px;transition:width .5s ease}
+.fill-ok{background:var(--mint-dark)}.fill-mid{background:var(--rose-300)}.fill-low{background:var(--rose-200)}
+.prog-lbl{display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-top:3px}
+
+.badge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.badge-card{border:0.5px solid var(--rose-100);border-radius:12px;padding:12px;background:var(--cream);text-align:center;transition:all .2s}
+.badge-card.unlocked{background:var(--rose-50);border-color:var(--rose-200)}
+.badge-card.locked{opacity:.4;filter:grayscale(.5)}
+.badge-icon{font-size:26px;margin-bottom:6px;display:block}
+.badge-name{font-size:12px;font-weight:500;color:var(--text);line-height:1.2}
+.badge-desc{font-size:10px;color:var(--text3);margin-top:3px;line-height:1.3}
+.badge-tag{display:inline-block;margin-top:6px;font-size:9px;background:var(--rose-100);color:var(--rose-500);border-radius:20px;padding:2px 8px;font-weight:500}
+
+.log-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--rose-100)}
+.log-dot{width:7px;height:7px;border-radius:50%;background:var(--rose-300);flex-shrink:0}
+.log-text{font-size:13px;color:var(--text);flex:1}
+.log-time{font-size:10px;color:var(--text3)}
+
+.empty{text-align:center;color:var(--text3);font-size:13px;padding:20px 0;font-style:italic}
+.view{display:none}.view.active{display:block}
+
+.toast{position:fixed;top:max(env(safe-area-inset-top,16px),16px);left:50%;transform:translateX(-50%) translateY(-80px);background:var(--rose-500);color:#fff;font-size:12px;padding:8px 16px;border-radius:20px;white-space:nowrap;transition:transform .3s ease;pointer-events:none;z-index:999;font-weight:500}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@media(prefers-color-scheme:dark){
+  .app{background:#2a1820}
+  .task-card{background:#3a2030;border-color:#5a3048}
+  .task-card.done-today{background:#3d1e2e;border-color:#8a4060}
+  .tabs,.scroll-area{background:#2a1820}
+  .stats-row,.mood-strip,.header{background:#3a2030;border-color:#5a3048}
+  .stat-card{background:#2a1820;border-color:#5a3048}
+  .badge-card{background:#3a2030;border-color:#5a3048}
+  .badge-card.unlocked{background:#3d1e2e;border-color:#8a4060}
+  .section-title{color:#9a6878;border-color:#5a3048}
+  .task-name,.log-text,.badge-name{color:#f0d8e0}
+  .prog-track{background:#5a3048}
+  .log-row{border-color:#5a3048}
+  .mood-strip{color:#f0a0c0}
+  .stat-num,.header-title{color:#ff85a1}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="toast" id="toast"></div>
+
+  <div class="header">
+    <div class="header-flowers">✿ ✿ ✿</div>
+    <div class="header-title">Mi Jardín de Hábitos</div>
+    <div class="header-sub">Para Pilar, con amor 🌸</div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="s-badges">0</div><div class="stat-lbl">Badges</div></div>
+    <div class="stat-card"><div class="stat-num" id="s-streak">0</div><div class="stat-lbl">Racha días</div></div>
+    <div class="stat-card"><div class="stat-num" id="s-done">0</div><div class="stat-lbl">Hoy</div></div>
+  </div>
+
+  <div class="mood-strip" id="mood-strip">Cada pequeño paso cuenta, Pilar 🌷</div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="swTab('tareas')">Tareas</button>
+    <button class="tab" onclick="swTab('badges')">Badges</button>
+    <button class="tab" onclick="swTab('historial')">Historial</button>
+  </div>
+
+  <div class="scroll-area">
+
+    <div class="view active" id="view-tareas">
+    <div class="section">
+      <div class="section-title">Misiones · Ventana 7 días</div>
+
+      <div class="task-card" id="card-pastillero">
+        <div class="task-row">
+          <div class="task-icon" style="background:#ffeaf5">💊</div>
+          <div class="task-info"><div class="task-name">Armar el pastillero</div><div class="task-freq">1 vez / 7 días · máx. 1/día</div></div>
+          <div class="task-right"><button class="check-btn" id="btn-pastillero" onclick="complete('pastillero')">✓</button></div>
+        </div>
+        <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-pastillero" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-pastillero">0 / 1 esta semana</span><span id="max-pastillero"></span></div></div>
+      </div>
+
+      <div class="task-card" id="card-consultorio">
+        <div class="task-row">
+          <div class="task-icon" style="background:#f0eeff">🛋️</div>
+          <div class="task-info"><div class="task-name">Organizar el consultorio</div><div class="task-freq">2 veces / 7 días · máx. 1/día</div></div>
+          <div class="task-right"><button class="check-btn" id="btn-consultorio" onclick="complete('consultorio')">✓</button></div>
+        </div>
+        <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-consultorio" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-consultorio">0 / 2 esta semana</span><span id="max-consultorio"></span></div></div>
+      </div>
+
+      <div class="task-card" id="card-caminar">
+        <div class="task-row">
+          <div class="task-icon" style="background:#e8f5f0">🚶‍♀️</div>
+          <div class="task-info"><div class="task-name">Salir a caminar</div><div class="task-freq">1 vez / 7 días · máx. 1/día</div></div>
+          <div class="task-right"><button class="check-btn" id="btn-caminar" onclick="complete('caminar')">✓</button></div>
+        </div>
+        <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-caminar" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-caminar">0 / 1 esta semana</span><span id="max-caminar"></span></div></div>
+      </div>
+
+      <div class="task-card" id="card-vegetales">
+        <div class="task-row">
+          <div class="task-icon" style="background:#eaf3de">🥦</div>
+          <div class="task-info"><div class="task-name">Comer vegetales</div><div class="task-freq">3 veces / 7 días · máx. 1/día</div></div>
+          <div class="task-right"><button class="check-btn" id="btn-vegetales" onclick="complete('vegetales')">✓</button></div>
+        </div>
+        <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-vegetales" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-vegetales">0 / 3 esta semana</span><span id="max-vegetales"></span></div></div>
+      </div>
+
+      <div class="task-card" id="card-fuente">
+        <div class="task-row">
+          <div class="task-icon" style="background:#ffeaf5">🐱</div>
+          <div class="task-info"><div class="task-name">Limpiar la fuente de los gatos</div><div class="task-freq">2 veces / 7 días · máx. 1/día</div></div>
+          <div class="task-right"><button class="check-btn" id="btn-fuente" onclick="complete('fuente')">✓</button></div>
+        </div>
+        <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-fuente" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-fuente">0 / 2 esta semana</span><span id="max-fuente"></span></div></div>
+      </div>
+
+      <div class="task-card" id="card-dientes">
+        <div class="task-row">
+          <div class="task-icon" style="background:#f0eeff">🦷</div>
+          <div class="task-info"><div class="task-name">Lavarse los dientes</div><div class="task-freq">14 veces / 7 días · máx. 2/día</div></div>
+          <div class="task-right"><button class="check-btn" id="btn-dientes" onclick="complete('dientes')">✓</button></div>
+        </div>
+        <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-dientes" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-dientes">0 / 14 esta semana</span><span id="max-dientes"></span></div></div>
+      </div>
+
+      <div class="task-card" id="card-colaciones">
+        <div class="task-row">
+          <div class="task-icon" style="background:#fffae8">🍎</div>
+          <div class="task-info"><div class="task-name">Hacer colaciones</div><div class="task-freq">21 veces / 7 días · máx. 3/día</div></div>
+          <div class="task-right"><button class="check-btn" id="btn-colaciones" onclick="complete('colaciones')">✓</button></div>
+        </div>
+        <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-colaciones" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-colaciones">0 / 21 esta semana</span><span id="max-colaciones"></span></div></div>
+      </div>
+
+      <div class="task-card" id="card-bus">
+        <div class="task-row">
+          <div class="task-icon" style="background:#e8f5f0">🚌</div>
+          <div class="task-info"><div class="task-name">Tomé el bondi, no el Uber</div><div class="task-freq">1 vez / 7 días · máx. 1/día</div></div>
+          <div class="task-right"><button class="check-btn" id="btn-bus" onclick="complete('bus')">✓</button></div>
+        </div>
+        <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-bus" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-bus">0 / 1 esta semana</span><span id="max-bus"></span></div></div>
+      </div>
+
+    </div>
+    </div>
+
+    <div class="view" id="view-badges">
+    <div class="section">
+      <div class="section-title">Colección de badges</div>
+      <div class="badge-grid" id="badge-grid"></div>
+    </div>
+    </div>
+
+    <div class="view" id="view-historial">
+    <div class="section">
+      <div class="section-title">Actividad reciente</div>
+      <div id="log-list"><div class="empty">Nada aún. ¡Empezá hoy! 🌸</div></div>
+    </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const TASKS={
+  pastillero: {name:'Armar el pastillero',            min7:1,  maxDay:1, icon:'💊'},
+  consultorio:{name:'Organizar el consultorio',        min7:2,  maxDay:1, icon:'🛋️'},
+  caminar:    {name:'Salir a caminar',                 min7:1,  maxDay:1, icon:'🚶‍♀️'},
+  vegetales:  {name:'Comer vegetales',                 min7:3,  maxDay:1, icon:'🥦'},
+  fuente:     {name:'Limpiar la fuente',               min7:2,  maxDay:1, icon:'🐱'},
+  dientes:    {name:'Lavarse los dientes',             min7:14, maxDay:2, icon:'🦷'},
+  colaciones: {name:'Hacer colaciones',                min7:21, maxDay:3, icon:'🍎'},
+  bus:        {name:'Tomé el bondi',                   min7:1,  maxDay:1, icon:'🚌'},
+};
+const BADGES=[
+  {id:'primera',  icon:'🌸',name:'Primera flor',         desc:'Completaste tu primera tarea',            check:s=>s.total>=1},
+  {id:'pastilla', icon:'💊',name:'Pastillera pro',        desc:'Armaste el pastillero esta semana',       check:s=>(s.c7.pastillero||0)>=1},
+  {id:'caminadora',icon:'👟',name:'Caminadora',           desc:'Saliste a caminar esta semana',           check:s=>(s.c7.caminar||0)>=1},
+  {id:'verdulera',icon:'🥗',name:'Amiga de los vegetales',desc:'3 días con vegetales en 7',              check:s=>(s.c7.vegetales||0)>=3},
+  {id:'sonrisa',  icon:'😁',name:'Sonrisa perfecta',      desc:'14 lavados de dientes en 7 días',        check:s=>(s.c7.dientes||0)>=14},
+  {id:'colacion', icon:'🍱',name:'Tres colaciones',       desc:'3 colaciones en un día',                 check:s=>s.maxColDay>=3},
+  {id:'agua',     icon:'💧',name:'Guardiana del agua',    desc:'2 limpiezas de fuente en 7 días',        check:s=>(s.c7.fuente||0)>=2},
+  {id:'bondi',    icon:'🚌',name:'Viajera urbana',        desc:'Tomaste el bondi en vez del Uber',       check:s=>(s.c7.bus||0)>=1},
+  {id:'consul',   icon:'🛋️',name:'Consultorio impecable', desc:'2 organizaciones en 7 días',             check:s=>(s.c7.consultorio||0)>=2},
+  {id:'racha3',   icon:'🔥',name:'Racha de 3',            desc:'3 días seguidos con tareas',             check:s=>s.streak>=3},
+  {id:'semana',   icon:'🌟',name:'Semana completa',       desc:'Todos los mínimos cumplidos',            check:s=>Object.keys(TASKS).every(k=>(s.c7[k]||0)>=TASKS[k].min7)},
+  {id:'amor',     icon:'💖',name:'Con todo el amor',      desc:'10 tareas completadas en total',         check:s=>s.total>=10},
+];
+const MOODS=[
+  {min:.8,text:'¡Estás radiante, Pilar! La semana va increíble 🌺'},
+  {min:.4,text:'Vas bien, cada paso suma muchísimo 🌷'},
+  {min:0, text:'Un día a la vez, igual sos una estrella 💫'},
+];
+
+let state=load();render();
+
+function todayKey(){const d=new Date();return`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`}
+function load(){try{const r=localStorage.getItem('pilar_quest_v1');if(r)return JSON.parse(r);}catch(e){}return{total:0,streak:0,lastDay:null,maxColDay:0,badges:[],log:[],history:[],today:null};}
+function save(){try{localStorage.setItem('pilar_quest_v1',JSON.stringify(state));}catch(e){}}
+function getToday(){const k=todayKey();if(!state.today||state.today.key!==k){if(state.today)state.history.push(state.today);state.today={key:k,done:{}};}return state.today;}
+function get7(qid){const now=Date.now(),seven=7*24*3600*1000,all=[...(state.history||[]),getToday()];let c=0;for(const d of all){const t=new Date(d.key).getTime();if(now-t<=seven)c+=(d.done[qid]||0);}return c;}
+
+function complete(qid){
+  const q=TASKS[qid],today=getToday(),done=today.done[qid]||0;
+  if(done>=q.maxDay){showToast('Ya llegaste al máximo de hoy 🌸');return;}
+  today.done[qid]=done+1;state.total++;
+  if(qid==='colaciones')state.maxColDay=Math.max(state.maxColDay,today.done.colaciones);
+  const now=new Date();state.log=state.log||[];
+  state.log.unshift({text:q.name,icon:q.icon,time:now.toLocaleTimeString('es-UY',{hour:'2-digit',minute:'2-digit'})});
+  if(state.log.length>20)state.log.pop();
+  updateStreak();checkBadges();save();render();
+  showToast(`${q.icon} ¡${q.name}! ✨`);
+}
+function updateStreak(){
+  const k=todayKey();if(state.lastDay===k)return;
+  const d=new Date();d.setDate(d.getDate()-1);const yk=`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+  state.streak=state.lastDay===yk?state.streak+1:1;state.lastDay=k;
+}
+function checkBadges(){
+  const c7={};Object.keys(TASKS).forEach(k=>c7[k]=get7(k));
+  const s={total:state.total,streak:state.streak,c7,maxColDay:state.maxColDay};
+  state.badges=state.badges||[];let newOnes=[];
+  for(const b of BADGES){if(!state.badges.includes(b.id)&&b.check(s)){state.badges.push(b.id);newOnes.push(b);}}
+  if(newOnes.length)setTimeout(()=>showToast(`🏅 ¡Badge: ${newOnes[0].name}!`),400);
+}
+function weekPct(){let tot=0,done=0;for(const[k,q]of Object.entries(TASKS)){tot+=q.min7;done+=Math.min(get7(k),q.min7);}return tot>0?done/tot:0;}
+
+function render(){
+  const today=getToday();
+  const doneHoy=Object.values(today.done||{}).reduce((a,b)=>a+b,0);
+  document.getElementById('s-badges').textContent=state.badges.length;
+  document.getElementById('s-streak').textContent=state.streak;
+  document.getElementById('s-done').textContent=doneHoy;
+  const pct=weekPct();const mood=MOODS.find(m=>pct>=m.min)||MOODS[MOODS.length-1];
+  document.getElementById('mood-strip').textContent=mood.text;
+  Object.keys(TASKS).forEach(qid=>{
+    const q=TASKS[qid],doneToday=today.done[qid]||0,done7=get7(qid);
+    const p7=Math.min(100,Math.round(done7/q.min7*100));
+    const bar=document.getElementById('bar-'+qid);
+    if(bar){bar.style.width=p7+'%';bar.className='prog-fill '+(p7>=100?'fill-ok':p7>=50?'fill-mid':'fill-low');}
+    const lbl=document.getElementById('lbl-'+qid);if(lbl)lbl.textContent=`${done7} / ${q.min7} esta semana`;
+    const mx=document.getElementById('max-'+qid);if(mx)mx.textContent=doneToday>=q.maxDay?'✓ Máx. hoy':`${doneToday}/${q.maxDay} hoy`;
+    const btn=document.getElementById('btn-'+qid);if(btn)btn.className='check-btn'+(doneToday>=q.maxDay?' done':'');
+    const card=document.getElementById('card-'+qid);if(card)card.className='task-card'+(doneToday>0?' done-today':'');
+  });
+  renderBadges();renderLog();
+}
+function renderBadges(){
+  const el=document.getElementById('badge-grid');
+  el.innerHTML=BADGES.map(b=>{const u=(state.badges||[]).includes(b.id);
+    return`<div class="badge-card ${u?'unlocked':'locked'}"><span class="badge-icon">${b.icon}</span><div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div>${u?'<span class="badge-tag">✓ obtenido</span>':''}</div>`;}).join('');
+}
+function renderLog(){
+  const el=document.getElementById('log-list');const log=(state.log||[]).slice(0,10);
+  if(!log.length){el.innerHTML='<div class="empty">Nada aún. ¡Empezá hoy! 🌸</div>';return;}
+  el.innerHTML=log.map(e=>`<div class="log-row"><div class="log-dot"></div><div class="log-text">${e.icon} ${e.text}</div><div class="log-time">${e.time}</div></div>`).join('');
+}
+function swTab(tab){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',['tareas','badges','historial'][i]===tab));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+tab).classList.add('active');
+}
+let toastTimer;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400);}
+</script>
+</body>
+</html>
