@@ -18,7 +18,8 @@
   --rose-400:#e8638a;--rose-500:#c44b72;--rose-600:#9e3257;
   --blush:#fdf4f6;--cream:#fffaf8;
   --mauve:#7a4f5e;--mauve-light:#b07a8a;
-  --mint-dark:#4a9e7a;
+  --mint-dark:#4a9e7a;--mint:#6dbf9a;
+  --gold:#e8a030;--gold-light:#fdf3e0;
   --text:#3a2530;--text2:#7a5a66;--text3:#b09098;
 }
 html,body{height:100%;background:#f8e8ef}
@@ -39,7 +40,7 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
 .mood-strip{background:var(--rose-50);border-bottom:1px solid var(--rose-100);padding:8px 16px;text-align:center;font-size:13px;color:var(--mauve);font-style:italic;font-family:'DM Serif Display',serif}
 
 .tabs{display:flex;border-bottom:1px solid var(--rose-100);background:var(--cream)}
-.tab{flex:1;padding:11px 4px;text-align:center;font-size:12px;font-weight:500;color:var(--text3);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;transition:all .2s}
+.tab{flex:1;padding:11px 4px;text-align:center;font-size:11px;font-weight:500;color:var(--text3);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;transition:all .2s}
 .tab.active{color:var(--rose-500);border-bottom:2px solid var(--rose-300)}
 
 .scroll-area{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -53,11 +54,16 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
 .task-info{flex:1;min-width:0}
 .task-name{font-size:14px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .task-freq{font-size:11px;color:var(--text3);margin-top:2px}
-.task-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.task-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
 
 .check-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--rose-200);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--rose-300);transition:all .2s;-webkit-tap-highlight-color:transparent}
 .check-btn:active{transform:scale(0.92)}
 .check-btn.done{background:var(--rose-300);border-color:var(--rose-300);color:#fff}
+
+/* Undo button */
+.undo-btn{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--rose-100);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text3);transition:all .2s;-webkit-tap-highlight-color:transparent;opacity:0;pointer-events:none}
+.undo-btn.visible{opacity:1;pointer-events:auto}
+.undo-btn:active{transform:scale(0.92)}
 
 .prog-wrap{padding:0 12px 10px}
 .prog-track{height:4px;background:var(--rose-100);border-radius:2px;overflow:hidden}
@@ -82,8 +88,55 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
 .empty{text-align:center;color:var(--text3);font-size:13px;padding:20px 0;font-style:italic}
 .view{display:none}.view.active{display:block}
 
+/* Soft reset button */
+.soft-reset-wrap{padding:0 12px 12px;display:flex;justify-content:center}
+.soft-reset-btn{background:none;border:1px dashed var(--rose-200);color:var(--text3);font-size:11px;border-radius:20px;padding:6px 16px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.soft-reset-btn:hover{border-color:var(--rose-300);color:var(--rose-500)}
+
+/* Stats page */
+.stats-section{padding:12px}
+.stats-section+.stats-section{padding-top:0}
+
+.stat-big-card{background:var(--cream);border:0.5px solid var(--rose-100);border-radius:14px;padding:16px;margin-bottom:10px}
+.stat-big-title{font-size:10px;letter-spacing:1.5px;color:var(--text3);text-transform:uppercase;margin-bottom:10px;font-weight:500}
+.stat-big-row{display:flex;gap:8px;margin-bottom:8px}
+.stat-big-row:last-child{margin-bottom:0}
+.stat-chip{flex:1;background:var(--rose-50);border-radius:10px;padding:10px 8px;text-align:center}
+.stat-chip-num{font-family:'DM Serif Display',serif;font-size:20px;color:var(--rose-500)}
+.stat-chip-lbl{font-size:10px;color:var(--text3);margin-top:2px}
+
+.task-stat-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--rose-100)}
+.task-stat-row:last-child{border-bottom:none}
+.task-stat-icon{font-size:18px;width:28px;text-align:center;flex-shrink:0}
+.task-stat-name{flex:1;font-size:13px;color:var(--text)}
+.task-stat-count{font-size:13px;font-weight:500;color:var(--rose-500)}
+
+.week-bar-wrap{margin-top:4px}
+.week-bar-row{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.week-bar-label{font-size:11px;color:var(--text3);width:26px;text-align:right;flex-shrink:0}
+.week-bar-track{flex:1;height:8px;background:var(--rose-100);border-radius:4px;overflow:hidden}
+.week-bar-fill{height:100%;border-radius:4px;transition:width .5s ease}
+
+.streak-flame{font-size:32px;display:block;margin-bottom:4px}
+.best-streak-card{background:linear-gradient(135deg,var(--rose-50),#fff8fc);border:0.5px solid var(--rose-200);border-radius:14px;padding:16px;text-align:center;margin-bottom:10px}
+.best-streak-num{font-family:'DM Serif Display',serif;font-size:36px;color:var(--rose-500)}
+.best-streak-lbl{font-size:12px;color:var(--text3);margin-top:2px}
+
 .toast{position:fixed;top:max(env(safe-area-inset-top,16px),16px);left:50%;transform:translateX(-50%) translateY(-80px);background:var(--rose-500);color:#fff;font-size:12px;padding:8px 16px;border-radius:20px;white-space:nowrap;transition:transform .3s ease;pointer-events:none;z-index:999;font-weight:500}
 .toast.show{transform:translateX(-50%) translateY(0)}
+
+/* Confirm modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(58,37,48,.35);z-index:900;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-backdrop.open{opacity:1;pointer-events:auto}
+.modal-sheet{background:#fffaf8;border-radius:20px 20px 0 0;width:100%;max-width:440px;padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateY(100%);transition:transform .3s ease}
+.modal-backdrop.open .modal-sheet{transform:translateY(0)}
+.modal-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--text);margin-bottom:6px}
+.modal-desc{font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:18px}
+.modal-btns{display:flex;gap:10px}
+.modal-btn{flex:1;padding:12px;border-radius:12px;border:none;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.modal-btn.cancel{background:var(--rose-100);color:var(--rose-500)}
+.modal-btn.confirm{background:var(--rose-400);color:#fff}
+.modal-btn:active{transform:scale(0.97)}
 
 @media(prefers-color-scheme:dark){
   .app{background:#2a1820}
@@ -100,12 +153,30 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
   .log-row{border-color:#5a3048}
   .mood-strip{color:#f0a0c0}
   .stat-num,.header-title{color:#ff85a1}
+  .stat-big-card,.best-streak-card,.modal-sheet{background:#3a2030;border-color:#5a3048}
+  .stat-chip{background:#2a1820}
+  .task-stat-row{border-color:#5a3048}
+  .week-bar-track{background:#5a3048}
+  .soft-reset-btn{border-color:#5a3048;color:#9a6878}
+  .modal-btn.cancel{background:#5a3048;color:#f0a0c0}
 }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="toast" id="toast"></div>
+
+  <!-- Confirm modal (soft reset) -->
+  <div class="modal-backdrop" id="modal-reset">
+    <div class="modal-sheet">
+      <div class="modal-title">¿Borrar el día de hoy?</div>
+      <div class="modal-desc">Esto borra lo que completaste hoy, pero tu racha y tu historial quedan intactos. Usalo si marcaste algo sin querer.</div>
+      <div class="modal-btns">
+        <button class="modal-btn cancel" onclick="closeModal('modal-reset')">Cancelar</button>
+        <button class="modal-btn confirm" onclick="confirmSoftReset()">Sí, borrar hoy</button>
+      </div>
+    </div>
+  </div>
 
   <div class="header">
     <div class="header-flowers">✿ ✿ ✿</div>
@@ -125,6 +196,7 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
     <button class="tab active" onclick="swTab('tareas')">Tareas</button>
     <button class="tab" onclick="swTab('badges')">Badges</button>
     <button class="tab" onclick="swTab('historial')">Historial</button>
+    <button class="tab" onclick="swTab('estadisticas')">Stats</button>
   </div>
 
   <div class="scroll-area">
@@ -137,7 +209,10 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
         <div class="task-row">
           <div class="task-icon" style="background:#ffeaf5">💊</div>
           <div class="task-info"><div class="task-name">Armar el pastillero</div><div class="task-freq">1 vez / 7 días · máx. 1/día</div></div>
-          <div class="task-right"><button class="check-btn" id="btn-pastillero" onclick="complete('pastillero')">✓</button></div>
+          <div class="task-right">
+            <button class="undo-btn" id="undo-pastillero" onclick="undo('pastillero')" title="Deshacer">↩</button>
+            <button class="check-btn" id="btn-pastillero" onclick="complete('pastillero')">✓</button>
+          </div>
         </div>
         <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-pastillero" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-pastillero">0 / 1 esta semana</span><span id="max-pastillero"></span></div></div>
       </div>
@@ -146,7 +221,10 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
         <div class="task-row">
           <div class="task-icon" style="background:#f0eeff">🛋️</div>
           <div class="task-info"><div class="task-name">Organizar el consultorio</div><div class="task-freq">2 veces / 7 días · máx. 1/día</div></div>
-          <div class="task-right"><button class="check-btn" id="btn-consultorio" onclick="complete('consultorio')">✓</button></div>
+          <div class="task-right">
+            <button class="undo-btn" id="undo-consultorio" onclick="undo('consultorio')" title="Deshacer">↩</button>
+            <button class="check-btn" id="btn-consultorio" onclick="complete('consultorio')">✓</button>
+          </div>
         </div>
         <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-consultorio" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-consultorio">0 / 2 esta semana</span><span id="max-consultorio"></span></div></div>
       </div>
@@ -155,7 +233,10 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
         <div class="task-row">
           <div class="task-icon" style="background:#e8f5f0">🚶‍♀️</div>
           <div class="task-info"><div class="task-name">Salir a caminar</div><div class="task-freq">1 vez / 7 días · máx. 1/día</div></div>
-          <div class="task-right"><button class="check-btn" id="btn-caminar" onclick="complete('caminar')">✓</button></div>
+          <div class="task-right">
+            <button class="undo-btn" id="undo-caminar" onclick="undo('caminar')" title="Deshacer">↩</button>
+            <button class="check-btn" id="btn-caminar" onclick="complete('caminar')">✓</button>
+          </div>
         </div>
         <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-caminar" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-caminar">0 / 1 esta semana</span><span id="max-caminar"></span></div></div>
       </div>
@@ -164,7 +245,10 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
         <div class="task-row">
           <div class="task-icon" style="background:#eaf3de">🥦</div>
           <div class="task-info"><div class="task-name">Comer vegetales</div><div class="task-freq">3 veces / 7 días · máx. 1/día</div></div>
-          <div class="task-right"><button class="check-btn" id="btn-vegetales" onclick="complete('vegetales')">✓</button></div>
+          <div class="task-right">
+            <button class="undo-btn" id="undo-vegetales" onclick="undo('vegetales')" title="Deshacer">↩</button>
+            <button class="check-btn" id="btn-vegetales" onclick="complete('vegetales')">✓</button>
+          </div>
         </div>
         <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-vegetales" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-vegetales">0 / 3 esta semana</span><span id="max-vegetales"></span></div></div>
       </div>
@@ -173,7 +257,10 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
         <div class="task-row">
           <div class="task-icon" style="background:#ffeaf5">🐱</div>
           <div class="task-info"><div class="task-name">Limpiar la fuente de los gatos</div><div class="task-freq">2 veces / 7 días · máx. 1/día</div></div>
-          <div class="task-right"><button class="check-btn" id="btn-fuente" onclick="complete('fuente')">✓</button></div>
+          <div class="task-right">
+            <button class="undo-btn" id="undo-fuente" onclick="undo('fuente')" title="Deshacer">↩</button>
+            <button class="check-btn" id="btn-fuente" onclick="complete('fuente')">✓</button>
+          </div>
         </div>
         <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-fuente" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-fuente">0 / 2 esta semana</span><span id="max-fuente"></span></div></div>
       </div>
@@ -182,7 +269,10 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
         <div class="task-row">
           <div class="task-icon" style="background:#f0eeff">🦷</div>
           <div class="task-info"><div class="task-name">Lavarse los dientes</div><div class="task-freq">14 veces / 7 días · máx. 2/día</div></div>
-          <div class="task-right"><button class="check-btn" id="btn-dientes" onclick="complete('dientes')">✓</button></div>
+          <div class="task-right">
+            <button class="undo-btn" id="undo-dientes" onclick="undo('dientes')" title="Deshacer">↩</button>
+            <button class="check-btn" id="btn-dientes" onclick="complete('dientes')">✓</button>
+          </div>
         </div>
         <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-dientes" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-dientes">0 / 14 esta semana</span><span id="max-dientes"></span></div></div>
       </div>
@@ -191,7 +281,10 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
         <div class="task-row">
           <div class="task-icon" style="background:#fffae8">🍎</div>
           <div class="task-info"><div class="task-name">Hacer colaciones</div><div class="task-freq">21 veces / 7 días · máx. 3/día</div></div>
-          <div class="task-right"><button class="check-btn" id="btn-colaciones" onclick="complete('colaciones')">✓</button></div>
+          <div class="task-right">
+            <button class="undo-btn" id="undo-colaciones" onclick="undo('colaciones')" title="Deshacer">↩</button>
+            <button class="check-btn" id="btn-colaciones" onclick="complete('colaciones')">✓</button>
+          </div>
         </div>
         <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-colaciones" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-colaciones">0 / 21 esta semana</span><span id="max-colaciones"></span></div></div>
       </div>
@@ -200,11 +293,18 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
         <div class="task-row">
           <div class="task-icon" style="background:#e8f5f0">🚌</div>
           <div class="task-info"><div class="task-name">Tomé el bondi, no el Uber</div><div class="task-freq">1 vez / 7 días · máx. 1/día</div></div>
-          <div class="task-right"><button class="check-btn" id="btn-bus" onclick="complete('bus')">✓</button></div>
+          <div class="task-right">
+            <button class="undo-btn" id="undo-bus" onclick="undo('bus')" title="Deshacer">↩</button>
+            <button class="check-btn" id="btn-bus" onclick="complete('bus')">✓</button>
+          </div>
         </div>
         <div class="prog-wrap"><div class="prog-track"><div class="prog-fill fill-low" id="bar-bus" style="width:0%"></div></div><div class="prog-lbl"><span id="lbl-bus">0 / 1 esta semana</span><span id="max-bus"></span></div></div>
       </div>
 
+    </div>
+
+    <div class="soft-reset-wrap">
+      <button class="soft-reset-btn" onclick="openModal('modal-reset')">↺ Borrar lo de hoy (sin perder la racha)</button>
     </div>
     </div>
 
@@ -220,6 +320,41 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
       <div class="section-title">Actividad reciente</div>
       <div id="log-list"><div class="empty">Nada aún. ¡Empezá hoy! 🌸</div></div>
     </div>
+    </div>
+
+    <!-- STATS PAGE -->
+    <div class="view" id="view-estadisticas">
+      <div class="stats-section">
+        <div class="section-title" style="letter-spacing:1.8px;font-size:10px;color:var(--text3);text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:0.5px solid var(--rose-100);font-weight:500">Tu progreso</div>
+
+        <div class="best-streak-card">
+          <span class="streak-flame">🔥</span>
+          <div class="best-streak-num" id="stat-best-streak">0</div>
+          <div class="best-streak-lbl">Mejor racha (días seguidos)</div>
+        </div>
+
+        <div class="stat-big-card">
+          <div class="stat-big-title">General</div>
+          <div class="stat-big-row">
+            <div class="stat-chip"><div class="stat-chip-num" id="stat-total">0</div><div class="stat-chip-lbl">Total completadas</div></div>
+            <div class="stat-chip"><div class="stat-chip-num" id="stat-streak-now">0</div><div class="stat-chip-lbl">Racha actual</div></div>
+          </div>
+          <div class="stat-big-row">
+            <div class="stat-chip"><div class="stat-chip-num" id="stat-days">0</div><div class="stat-chip-lbl">Días activos</div></div>
+            <div class="stat-chip"><div class="stat-chip-num" id="stat-badges-count">0</div><div class="stat-chip-lbl">Badges ganados</div></div>
+          </div>
+        </div>
+
+        <div class="stat-big-card">
+          <div class="stat-big-title">Esta semana · cada tarea</div>
+          <div id="task-stat-list"></div>
+        </div>
+
+        <div class="stat-big-card">
+          <div class="stat-big-title">Actividad · últimos 7 días</div>
+          <div class="week-bar-wrap" id="week-bars"></div>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -256,10 +391,13 @@ const MOODS=[
   {min:0, text:'Un día a la vez, igual sos una estrella 💫'},
 ];
 
+const DAYS_ES=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
 let state=load();render();
 
 function todayKey(){const d=new Date();return`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`}
-function load(){try{const r=localStorage.getItem('pilar_quest_v1');if(r)return JSON.parse(r);}catch(e){}return{total:0,streak:0,lastDay:null,maxColDay:0,badges:[],log:[],history:[],today:null};}
+function load(){try{const r=localStorage.getItem('pilar_quest_v1');if(r)return JSON.parse(r);}catch(e){}
+  return{total:0,streak:0,lastDay:null,maxColDay:0,badges:[],log:[],history:[],today:null,bestStreak:0};}
 function save(){try{localStorage.setItem('pilar_quest_v1',JSON.stringify(state));}catch(e){}}
 function getToday(){const k=todayKey();if(!state.today||state.today.key!==k){if(state.today)state.history.push(state.today);state.today={key:k,done:{}};}return state.today;}
 function get7(qid){const now=Date.now(),seven=7*24*3600*1000,all=[...(state.history||[]),getToday()];let c=0;for(const d of all){const t=new Date(d.key).getTime();if(now-t<=seven)c+=(d.done[qid]||0);}return c;}
@@ -275,11 +413,26 @@ function complete(qid){
   updateStreak();checkBadges();save();render();
   showToast(`${q.icon} ¡${q.name}! ✨`);
 }
+
+function undo(qid){
+  const today=getToday(),done=today.done[qid]||0;
+  if(done<=0){showToast('Nada para deshacer 🌸');return;}
+  today.done[qid]=done-1;
+  state.total=Math.max(0,state.total-1);
+  // Remove last log entry for this task
+  const idx=(state.log||[]).findIndex(e=>e.text===TASKS[qid].name);
+  if(idx!==-1)state.log.splice(idx,1);
+  save();render();
+  showToast(`↩ Deshecho: ${TASKS[qid].icon} ${TASKS[qid].name}`);
+}
+
 function updateStreak(){
   const k=todayKey();if(state.lastDay===k)return;
   const d=new Date();d.setDate(d.getDate()-1);const yk=`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
   state.streak=state.lastDay===yk?state.streak+1:1;state.lastDay=k;
+  state.bestStreak=Math.max(state.bestStreak||0,state.streak);
 }
+
 function checkBadges(){
   const c7={};Object.keys(TASKS).forEach(k=>c7[k]=get7(k));
   const s={total:state.total,streak:state.streak,c7,maxColDay:state.maxColDay};
@@ -306,9 +459,13 @@ function render(){
     const mx=document.getElementById('max-'+qid);if(mx)mx.textContent=doneToday>=q.maxDay?'✓ Máx. hoy':`${doneToday}/${q.maxDay} hoy`;
     const btn=document.getElementById('btn-'+qid);if(btn)btn.className='check-btn'+(doneToday>=q.maxDay?' done':'');
     const card=document.getElementById('card-'+qid);if(card)card.className='task-card'+(doneToday>0?' done-today':'');
+    // Undo button visibility
+    const undoBtn=document.getElementById('undo-'+qid);
+    if(undoBtn)undoBtn.className='undo-btn'+(doneToday>0?' visible':'');
   });
-  renderBadges();renderLog();
+  renderBadges();renderLog();renderStats();
 }
+
 function renderBadges(){
   const el=document.getElementById('badge-grid');
   el.innerHTML=BADGES.map(b=>{const u=(state.badges||[]).includes(b.id);
@@ -319,11 +476,74 @@ function renderLog(){
   if(!log.length){el.innerHTML='<div class="empty">Nada aún. ¡Empezá hoy! 🌸</div>';return;}
   el.innerHTML=log.map(e=>`<div class="log-row"><div class="log-dot"></div><div class="log-text">${e.icon} ${e.text}</div><div class="log-time">${e.time}</div></div>`).join('');
 }
+
+function renderStats(){
+  // General chips
+  document.getElementById('stat-total').textContent=state.total||0;
+  document.getElementById('stat-streak-now').textContent=state.streak||0;
+  document.getElementById('stat-badges-count').textContent=(state.badges||[]).length;
+  document.getElementById('stat-best-streak').textContent=state.bestStreak||state.streak||0;
+  // Count active days (days with at least 1 completion)
+  const allDays=[...(state.history||[]),getToday()];
+  const activeDays=allDays.filter(d=>Object.values(d.done||{}).some(v=>v>0)).length;
+  document.getElementById('stat-days').textContent=activeDays;
+
+  // Per-task this week
+  const taskList=document.getElementById('task-stat-list');
+  taskList.innerHTML=Object.entries(TASKS).map(([k,q])=>{
+    const done7=get7(k);
+    const pct=Math.min(100,Math.round(done7/q.min7*100));
+    return`<div class="task-stat-row">
+      <span class="task-stat-icon">${q.icon}</span>
+      <span class="task-stat-name">${q.name}</span>
+      <span class="task-stat-count">${done7}/${q.min7}</span>
+    </div>`;
+  }).join('');
+
+  // Last 7 days activity bars
+  const barsEl=document.getElementById('week-bars');
+  const maxPerDay=Object.values(TASKS).reduce((a,q)=>a+q.maxDay,0);
+  const bars=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date();d.setDate(d.getDate()-i);
+    const key=`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    const dayLabel=DAYS_ES[d.getDay()];
+    const entry=allDays.find(h=>h.key===key);
+    const total=entry?Object.values(entry.done||{}).reduce((a,b)=>a+b,0):0;
+    const pct=maxPerDay>0?Math.min(100,Math.round(total/maxPerDay*100)):0;
+    const color=pct>=70?'var(--mint-dark)':pct>=30?'var(--rose-300)':'var(--rose-200)';
+    bars.push(`<div class="week-bar-row">
+      <span class="week-bar-label">${dayLabel}</span>
+      <div class="week-bar-track"><div class="week-bar-fill" style="width:${pct}%;background:${color}"></div></div>
+      <span style="font-size:10px;color:var(--text3);width:22px;flex-shrink:0">${total}</span>
+    </div>`);
+  }
+  barsEl.innerHTML=bars.join('');
+}
+
 function swTab(tab){
-  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',['tareas','badges','historial'][i]===tab));
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',['tareas','badges','historial','estadisticas'][i]===tab));
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-'+tab).classList.add('active');
 }
+
+// Modal
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function confirmSoftReset(){
+  const today=getToday();
+  // Subtract today's completions from total
+  const todayTotal=Object.values(today.done||{}).reduce((a,b)=>a+b,0);
+  state.total=Math.max(0,(state.total||0)-todayTotal);
+  today.done={};
+  // Remove today's log entries (keep older ones)
+  state.log=[];
+  // Don't touch streak or history
+  save();render();
+  closeModal('modal-reset');
+  showToast('↺ Día de hoy borrado 🌸');
+}
+
 let toastTimer;
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400);}
 </script>
