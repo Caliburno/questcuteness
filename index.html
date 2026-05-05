@@ -125,6 +125,70 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
 .toast{position:fixed;top:max(env(safe-area-inset-top,16px),16px);left:50%;transform:translateX(-50%) translateY(-80px);background:var(--rose-500);color:#fff;font-size:12px;padding:8px 16px;border-radius:20px;white-space:nowrap;transition:transform .3s ease;pointer-events:none;z-index:999;font-weight:500}
 .toast.show{transform:translateX(-50%) translateY(0)}
 
+/* ── Asamimi celebration overlay ── */
+.asami-overlay{
+  position:fixed;inset:0;z-index:1100;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(253,244,246,0);
+  pointer-events:none;
+  transition:background .25s;
+}
+.asami-overlay.show{background:rgba(253,244,246,.72);pointer-events:auto}
+
+.asami-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  transform:scale(0) translateY(40px);opacity:0;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .25s;
+}
+.asami-overlay.show .asami-wrap{transform:scale(1) translateY(0);opacity:1}
+
+.asami-svg{width:140px;height:140px;filter:drop-shadow(0 6px 18px rgba(196,75,114,.25))}
+
+/* bounce idle animation once visible */
+@keyframes asami-bounce{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-10px) rotate(2deg)}
+}
+.asami-overlay.show .asami-svg{animation:asami-bounce 1s ease-in-out infinite}
+
+/* arm wave */
+@keyframes arm-wave{
+  0%,100%{transform-origin:top center;transform:rotate(-10deg)}
+  50%{transform-origin:top center;transform:rotate(30deg)}
+}
+.arm-wave{animation:arm-wave .55s ease-in-out infinite}
+
+/* star sparkles */
+@keyframes sparkle{
+  0%{opacity:0;transform:scale(0) rotate(0deg)}
+  40%{opacity:1;transform:scale(1.2) rotate(20deg)}
+  100%{opacity:0;transform:scale(0) rotate(40deg)}
+}
+.sparkle{animation:sparkle 1.1s ease-in-out infinite}
+.sparkle:nth-child(2){animation-delay:.2s}
+.sparkle:nth-child(3){animation-delay:.4s}
+.sparkle:nth-child(4){animation-delay:.6s}
+
+.asami-msg{
+  font-family:'DM Serif Display',serif;
+  font-size:18px;color:var(--rose-500);
+  text-align:center;line-height:1.4;
+  padding:0 32px;
+  text-shadow:0 1px 0 #fff;
+}
+.asami-sub{font-size:13px;color:var(--mauve-light);margin-top:2px;font-family:'DM Sans',sans-serif}
+
+/* confetti dots */
+@keyframes confetti-fall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+  100%{transform:translateY(60px) rotate(360deg);opacity:0}
+}
+.confetti-dot{
+  position:absolute;width:8px;height:8px;border-radius:50%;
+  animation:confetti-fall 1.2s ease-in infinite;
+}
+.asami-tap-hint{font-size:11px;color:var(--text3);margin-top:6px;font-family:'DM Sans',sans-serif}
+
 /* Confirm modal */
 .modal-backdrop{position:fixed;inset:0;background:rgba(58,37,48,.35);z-index:900;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
 .modal-backdrop.open{opacity:1;pointer-events:auto}
@@ -165,6 +229,76 @@ body{font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-i
 <body>
 <div class="app">
   <div class="toast" id="toast"></div>
+
+  <!-- Asamimi celebration overlay -->
+  <div class="asami-overlay" id="asami-overlay" onclick="closeAsami()">
+    <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none" id="confetti-container"></div>
+    <div class="asami-wrap">
+
+      <!-- SVG Asamimi-style chubby pink hamster -->
+      <svg class="asami-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <g class="sparkle" style="animation-delay:0s"><text x="10" y="28" font-size="14" fill="#ffb3cc">✦</text></g>
+        <g class="sparkle" style="animation-delay:.25s"><text x="112" y="22" font-size="11" fill="#ff85a1">✦</text></g>
+        <g class="sparkle" style="animation-delay:.5s"><text x="118" y="60" font-size="10" fill="#ffadc2">✦</text></g>
+        <g class="sparkle" style="animation-delay:.15s"><text x="8" y="65" font-size="9" fill="#ffd6e0">✦</text></g>
+        <!-- shadow -->
+        <ellipse cx="70" cy="124" rx="34" ry="6" fill="rgba(196,75,114,.12)"/>
+        <!-- tail -->
+        <ellipse cx="106" cy="102" rx="9" ry="6" fill="#ffb3cc" transform="rotate(-20,106,102)"/>
+        <!-- left arm waving -->
+        <g class="arm-wave" style="transform-origin:42px 82px">
+          <ellipse cx="35" cy="95" rx="9" ry="13" fill="#ffb3cc" transform="rotate(25,35,95)"/>
+          <ellipse cx="30" cy="105" rx="5" ry="4" fill="#ffd6e0"/>
+        </g>
+        <!-- right arm -->
+        <ellipse cx="102" cy="95" rx="9" ry="13" fill="#ffb3cc" transform="rotate(-20,102,95)"/>
+        <ellipse cx="107" cy="105" rx="5" ry="4" fill="#ffd6e0"/>
+        <!-- body -->
+        <ellipse cx="70" cy="98" rx="34" ry="28" fill="#ffb3cc"/>
+        <ellipse cx="70" cy="104" rx="20" ry="17" fill="#ffd6e0"/>
+        <!-- head -->
+        <ellipse cx="70" cy="68" rx="36" ry="32" fill="#ffb3cc"/>
+        <!-- ears -->
+        <ellipse cx="100" cy="44" rx="10" ry="12" fill="#ffb3cc"/>
+        <ellipse cx="100" cy="44" rx="5" ry="7" fill="#ff85a1"/>
+        <ellipse cx="40" cy="44" rx="10" ry="12" fill="#ffb3cc"/>
+        <ellipse cx="40" cy="44" rx="5" ry="7" fill="#ff85a1"/>
+        <!-- cheeks -->
+        <ellipse cx="44" cy="76" rx="14" ry="11" fill="#ffadc2" opacity=".75"/>
+        <ellipse cx="96" cy="76" rx="14" ry="11" fill="#ffadc2" opacity=".75"/>
+        <circle cx="40" cy="78" r="3" fill="#ff85a1" opacity=".5"/>
+        <circle cx="46" cy="82" r="2" fill="#ff85a1" opacity=".4"/>
+        <circle cx="100" cy="78" r="3" fill="#ff85a1" opacity=".5"/>
+        <circle cx="94" cy="82" r="2" fill="#ff85a1" opacity=".4"/>
+        <!-- eyes -->
+        <ellipse cx="58" cy="65" rx="7" ry="8" fill="#3a2530"/>
+        <ellipse cx="82" cy="65" rx="7" ry="8" fill="#3a2530"/>
+        <circle cx="61" cy="62" r="2.5" fill="white"/>
+        <circle cx="85" cy="62" r="2.5" fill="white"/>
+        <circle cx="62" cy="67" r="1" fill="white" opacity=".6"/>
+        <circle cx="86" cy="67" r="1" fill="white" opacity=".6"/>
+        <!-- nose -->
+        <ellipse cx="70" cy="75" rx="4" ry="3" fill="#e8638a"/>
+        <circle cx="68" cy="76" r="1" fill="#c44b72" opacity=".6"/>
+        <circle cx="72" cy="76" r="1" fill="#c44b72" opacity=".6"/>
+        <!-- mouth -->
+        <path d="M62 80 Q70 87 78 80" stroke="#c44b72" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- feet -->
+        <ellipse cx="56" cy="122" rx="9" ry="5" fill="#ffb3cc"/>
+        <ellipse cx="84" cy="122" rx="9" ry="5" fill="#ffb3cc"/>
+        <!-- flower accessory -->
+        <circle cx="93" cy="42" r="5" fill="#fff0f3"/>
+        <circle cx="93" cy="42" r="3" fill="#ff85a1"/>
+        <circle cx="89" cy="40" r="3" fill="#ffb3cc"/>
+        <circle cx="97" cy="40" r="3" fill="#ffb3cc"/>
+        <circle cx="93" cy="37" r="3" fill="#ffb3cc"/>
+      </svg>
+
+      <div class="asami-msg" id="asami-msg">¡Muy bien!</div>
+      <div class="asami-sub" id="asami-sub">Sigue así 🌸</div>
+      <div class="asami-tap-hint">Tocá para cerrar</div>
+    </div>
+  </div>
 
   <!-- Confirm modal (soft reset) -->
   <div class="modal-backdrop" id="modal-reset">
@@ -411,7 +545,7 @@ function complete(qid){
   state.log.unshift({text:q.name,icon:q.icon,time:now.toLocaleTimeString('es-UY',{hour:'2-digit',minute:'2-digit'})});
   if(state.log.length>20)state.log.pop();
   updateStreak();checkBadges();save();render();
-  showToast(`${q.icon} ¡${q.name}! ✨`);
+  showAsami('task', q.icon);
 }
 
 function undo(qid){
@@ -438,7 +572,7 @@ function checkBadges(){
   const s={total:state.total,streak:state.streak,c7,maxColDay:state.maxColDay};
   state.badges=state.badges||[];let newOnes=[];
   for(const b of BADGES){if(!state.badges.includes(b.id)&&b.check(s)){state.badges.push(b.id);newOnes.push(b);}}
-  if(newOnes.length)setTimeout(()=>showToast(`🏅 ¡Badge: ${newOnes[0].name}!`),400);
+  if(newOnes.length)setTimeout(()=>showAsami('badge', newOnes[0].name),400);
 }
 function weekPct(){let tot=0,done=0;for(const[k,q]of Object.entries(TASKS)){tot+=q.min7;done+=Math.min(get7(k),q.min7);}return tot>0?done/tot:0;}
 
@@ -546,6 +680,53 @@ function confirmSoftReset(){
 
 let toastTimer;
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400);}
+
+// ── Asamimi celebration ──
+const ASAMI_TASK_MSGS=[
+  ['¡Eso es!','Asamimi está orgulloso de vos 🐹'],
+  ['¡Siiiii!','¡Qué crack sos, Pilar! ✨'],
+  ['¡Bien hecho!','Cada tarea suma muchísimo 🌸'],
+  ['¡Genial!','Asamimi te aplaude 🎉'],
+  ['¡Así se hace!','Sos una estrella 💫'],
+];
+const ASAMI_BADGE_MSGS=[
+  ['¡BADGE NUEVO!','¡Asamimi enloquece de alegría! 🏅'],
+  ['¡INCREÍBLE!','¡Ganaste un logro! Sos la mejor 🌟'],
+  ['¡WOW!','¡Badge desbloqueado! Asamimi baila 🎊'],
+];
+const CONFETTI_COLORS=['#ff85a1','#ffb3cc','#ffd6e0','#c44b72','#6dbf9a','#ffe066'];
+
+let asamiTimer=null;
+
+function showAsami(type,label){
+  const overlay=document.getElementById('asami-overlay');
+  const msgs=type==='badge'?ASAMI_BADGE_MSGS:ASAMI_TASK_MSGS;
+  const [title,sub]=msgs[Math.floor(Math.random()*msgs.length)];
+  document.getElementById('asami-msg').textContent= label? `${title} ${label}` : title;
+  document.getElementById('asami-sub').textContent=sub;
+  spawnConfetti(type==='badge'?22:12);
+  overlay.classList.add('show');
+  clearTimeout(asamiTimer);
+  asamiTimer=setTimeout(closeAsami, type==='badge'? 3200 : 2200);
+}
+function closeAsami(){
+  document.getElementById('asami-overlay').classList.remove('show');
+  document.getElementById('confetti-container').innerHTML='';
+}
+function spawnConfetti(n){
+  const c=document.getElementById('confetti-container');
+  c.innerHTML='';
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div');
+    d.className='confetti-dot';
+    const color=CONFETTI_COLORS[Math.floor(Math.random()*CONFETTI_COLORS.length)];
+    const left=10+Math.random()*80;
+    const delay=Math.random()*1.2;
+    const size=5+Math.random()*7;
+    d.style.cssText=`left:${left}%;top:${20+Math.random()*40}%;width:${size}px;height:${size}px;background:${color};animation-delay:${delay}s;border-radius:${Math.random()>.5?'50%':'3px'}`;
+    c.appendChild(d);
+  }
+}
 </script>
 </body>
 </html>
